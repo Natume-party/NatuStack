@@ -1,6 +1,6 @@
 # NatuStack
 
-[English](../README.md)
+[English](../README.md) · [架构](architecture.md) · [路线图](roadmap.md) · [生态参考](references.md) · [实践经验](practice-notes.md)
 
 **构建属于自己的 AI 时代基础设施。**
 
@@ -19,13 +19,28 @@ AI 产品和模型不断变化，个人的数据、知识、配置与工作环�
 - 以证据验证部署、权限、故障及恢复，而不是只记录成功结果。
 - 保持公开资产和私有环境隔离；所有示例使用虚拟名称与数据。
 
+## 参考架构
+
+```mermaid
+flowchart TD
+    Owner["所有者（Owner）"] --> AI["本地或云端 AI / 人工工具"]
+    AI --> Policy["身份与最小权限授权"]
+    Policy --> Capability["设备登记与能力适配器"]
+    Capability --> Services["开发、存储、自动化与服务"]
+    Services --> Nodes["网关、工作站、服务器、存储、可选云资源与 IoT"]
+    Nodes --> Evidence["健康状态、回执、备份与恢复"]
+    Evidence --> Owner
+```
+
+本图与英文首页表达相同的目标边界，不代表已部署完成的平台。
+
 ## 计划交付
 
 架构规范、设备能力描述、适配器、部署实践、故障案例和可验证的演示环境；按实际成果逐步加入，不提前承诺完整平台。
 
 当前为 **仓库基础阶段（pre-v0.1）**，尚无可宣称生产可用的软件发行版。
 
-详见[架构](architecture.md)、[路线图](roadmap.md)、[生态参考](references.md)及[贡献规范](../CONTRIBUTING.md)。
+详见[架构](architecture.md)、[路线图](roadmap.md)、[生态参考](references.md)、[九类脱敏实践经验与真实案例](practice-notes.md)、[贡献规范](../CONTRIBUTING.md)及[安全报告规范](../SECURITY.md)。
 
 NatuStack 承诺保持完整开源：项目规范、参考实现、适配器、实践模板与文档均公开。私有部署数据及凭据不属于开源项目。独立的硬件、集成和支持服务不得破坏这一承诺。项目采用 [Apache-2.0](../LICENSE) 许可证，第三方组件仍遵循各自许可，当前不发布商业产品。
 
