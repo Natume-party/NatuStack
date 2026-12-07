@@ -18,6 +18,15 @@ python3 demo/run_demo.py
 
 The demo launches an isolated synthetic local service and a narrow read-only health adapter, exercises actual authorized/denied HTTP requests, injects failures, restarts the service and cleans up. It needs no external AI provider, paid service, Docker or additional hardware. See [quick start and evidence boundaries](demo/README.md).
 
+## v0.2 development candidate — modular reference
+
+```sh
+python3 -m examples.run_framework
+python3 -m unittest discover -s tests -v
+```
+
+An unreleased local Python reference core, module contract and SDK with two reference modules and an independent developer example. Explicit registration, scoped grants/discovery, validation, receipts, disable/remove, and recovery are exercised. No actual MCP transport, untrusted-code sandbox or production control plane. See the [developer guide](docs/module-authoring.md), [design RFC](docs/v0.2-modular-framework.md), [contract](contracts/README.md) and [acceptance scope](docs/v0.2-acceptance.md). The [v0.1.0 release](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) stays unchanged.
+
 ## Design principles
 
 - **Owner control:** the owner decides which resources and actions are authorized.
@@ -47,6 +56,8 @@ The diagram describes intended boundaries, not a deployed platform.
 
 | Path | Purpose |
 | --- | --- |
+| [docs/module-authoring.md](docs/module-authoring.md) | v0.2 candidate module guide |
+| [contracts/README.md](contracts/README.md) | Versioned local capability contract |
 | [docs/architecture.md](docs/architecture.md) | Architecture and trust boundaries |
 | [docs/roadmap.md](docs/roadmap.md) | Incremental delivery, acceptance criteria and non-goals |
 | [docs/references.md](docs/references.md) | Existing projects and reusable ideas |

@@ -2,6 +2,8 @@
 
 NatuStack v0.1 is a synthetic loopback-only reference and does not maintain a production-ready control plane.
 
+The unreleased v0.2 local framework candidate accepts only explicitly registered trusted in-process Python modules. Its scoped grants and validation are not a sandbox, hard cancellation, remote authentication or concurrency guarantee. The owner administration methods must not be exposed to untrusted callers. No automatic plugin downloading, arbitrary command execution or mutation is provided. The system-status fixture is synthetic unless the owner opts in to a coarse Linux CPU-count band; avoid publishing local output without consent.
+
 ## Reporting
 
 Do not create a public issue containing credentials, sensitive deployment details or a working exploit against a private system. Use GitHub's private vulnerability reporting via this repository's Security tab (enabled). If it is unavailable, open an issue requesting a private reporting channel without including sensitive details.

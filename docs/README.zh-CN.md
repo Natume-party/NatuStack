@@ -16,6 +16,15 @@ python3 demo/run_demo.py
 
 一条命令启动合成服务与只读健康适配器，真实执行授权查询、拒绝越权、故障检测、服务重启及清理；无需购买硬件、云服务或 AI 订阅。详见[中英文 Demo 说明](../demo/README.md)。
 
+## v0.2 开发候选：模块化参考框架
+
+```sh
+python3 -m examples.run_framework
+python3 -m unittest discover -s tests -v
+```
+
+候选版本已包含本地最小 Core、模块契约及 SDK、两类参考模块与独立开发者示例；默认合成数据，真实 Linux 粗粒度状态需要显式启用。验证显式注册、授权、能力发现、输入输出校验、回执、禁用移除和恢复。不代表已正式发布 v0.2，也不是 MCP 服务、第三方代码沙箱或生产平台。参阅[模块开发指南](module-authoring.md)、[设计草案](v0.2-modular-framework.md)、[能力契约](../contracts/README.md)、[验收边界](v0.2-acceptance.md)。正式 [v0.1.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) 不变。
+
 ## 为什么需要它？
 
 AI 产品和模型不断变化，个人的数据、知识、配置与工作环境不应随之反复重建。个人可以利用已有电脑、低功耗主机、路由器、存储及可选云资源逐步成长，不需要一开始购买整套昂贵设备。
