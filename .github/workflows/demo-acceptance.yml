@@ -1,0 +1,30 @@
+name: Demo acceptance
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin https://github.com/Natume-party/NatuStack.git
+          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Reproduce the public quick start
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 demo/run_demo.py
+          python3 -O demo/run_demo.py

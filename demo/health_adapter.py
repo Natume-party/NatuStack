@@ -73,6 +73,9 @@ def handler(manifest, token, service_port):
                 return self.reply(401, {"error": "unauthorized"})
             if self.path != PATH:
                 return self.reply(404, {"error": "unknown_capability"})
+            lengths = self.headers.get_all("Content-Length") or []
+            if self.headers.get_all("Transfer-Encoding") or (lengths and lengths != ["0"]):
+                return self.reply(400, {"error": "unexpected_input"})
             healthy = service_ready(service_port)
             return self.reply(200 if healthy else 503, {
                 "device_id": manifest["device_id"],

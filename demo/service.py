@@ -5,6 +5,18 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path != "/health.txt":
+            self.send_error(404)
+            return
+        super().do_GET()
+
+    def do_HEAD(self):
+        if self.path != "/health.txt":
+            self.send_error(404)
+            return
+        super().do_HEAD()
+
     def log_message(self, *args):
         pass
 

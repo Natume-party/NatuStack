@@ -32,7 +32,9 @@ flowchart LR
 | --- | --- |
 | Only declared capability; a write manifest is rejected | PASS |
 | Authorized health query | HTTP 200, healthy |
-| Missing/wrong authorization | HTTP 401 |
+| Missing/wrong/duplicate authorization | HTTP 401 |
+| Unexpected body or transfer encoding | HTTP 400 |
+| Direct service directory query | HTTP 404 |
 | Undeclared capability or extra request input | HTTP 404 |
 | Mutation attempted with valid token | HTTP 405; no write capability |
 | Incorrect upstream marker | HTTP 503, unavailable |
@@ -48,8 +50,8 @@ A passing probe establishes only the expected synthetic marker, not device ident
 ## Interface and files
 
 - [manifest.json](manifest.json): versioned synthetic device identity, role, one strictly declared capability.
-- [service.py](service.py): wrapper around Python's existing static HTTP service; serves only a temporary synthetic marker.
-- [health_adapter.py](health_adapter.py): loopback-only adapter; accepts exactly `GET /v1/health` with an owner-granted bearer token, does a bounded probe of the configured service, and returns minimal JSON. All other capabilities and mutation methods are denied.
+- [service.py](service.py): wrapper around Python's existing static HTTP service; serves only the temporary synthetic marker path.
+- [health_adapter.py](health_adapter.py): loopback-only adapter; accepts exactly `GET /v1/health` with a single owner-granted bearer token and no request body, does a bounded probe of the configured service, and returns minimal JSON. All other capabilities and mutation methods are denied.
 - [client.py](client.py): model-independent reference client; `python3 demo/client.py --port PORT` reads the token from `NATUSTACK_DEMO_TOKEN` and queries a running adapter on loopback. The runner uses the same client function. No token is written to a repository or printed.
 - [run_demo.py](run_demo.py): executable acceptance procedure including failure injection and recovery.
 

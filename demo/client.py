@@ -27,6 +27,12 @@ def main():
     except (OSError, http.client.HTTPException, ValueError):
         print(json.dumps({"error": "adapter_unreachable_or_invalid_response"}))
         return 2
+    if status == 200 and payload != {"device_id": "demo-node", "capability": "service.health.read", "status": "healthy"}:
+        print(json.dumps({"error": "unexpected_health_response"}))
+        return 2
+    if status != 200 and not isinstance(payload, dict):
+        print(json.dumps({"error": "invalid_response"}))
+        return 2
     print(json.dumps({"http_status": status, **payload}, sort_keys=True))
     return 0 if status == 200 else 1
 

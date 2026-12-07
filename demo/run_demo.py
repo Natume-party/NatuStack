@@ -1,4 +1,5 @@
 """One-command synthetic acceptance demo; no access to real machine health or data."""
+import http.client
 import json
 import os
 from pathlib import Path
@@ -57,6 +58,21 @@ def expect(port, label, status, payload, **kwargs):
     print(f"PASS {label}: HTTP {status} {json.dumps(payload, sort_keys=True)}")
 
 
+def expect_raw(port, label, status, payload, headers, body=None):
+    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=3)
+    try:
+        connection.putrequest("GET", PATH)
+        for key, value in headers:
+            connection.putheader(key, value)
+        connection.endheaders(body)
+        response = connection.getresponse()
+        result = response.status, json.loads(response.read(4096))
+        check(result == (status, payload), f"{label}: incorrect response")
+    finally:
+        connection.close()
+    print(f"PASS {label}: HTTP {status} {json.dumps(payload, sort_keys=True)}")
+
+
 def health(status):
     return {"device_id": "demo-node", "capability": CAPABILITY, "status": status}
 
@@ -92,12 +108,31 @@ def main():
             expect(adapter_port, "authorized query", 200, health("healthy"), token=token)
             expect(adapter_port, "missing authorization", 401, {"error": "unauthorized"})
             expect(adapter_port, "wrong authorization", 401, {"error": "unauthorized"}, token="wrong")
+            expect_raw(adapter_port, "duplicate authorization denied", 401,
+                       {"error": "unauthorized"}, [("Authorization", "Bearer " + token),
+                                                   ("Authorization", "Bearer " + token)])
+            expect_raw(adapter_port, "unexpected body denied", 400,
+                       {"error": "unexpected_input"}, [("Authorization", "Bearer " + token),
+                                                       ("Content-Length", "1")], b"x")
+            expect_raw(adapter_port, "transfer encoding denied", 400,
+                       {"error": "unexpected_input"}, [("Authorization", "Bearer " + token),
+                                                       ("Transfer-Encoding", "chunked")], b"0\r\n\r\n")
             expect(adapter_port, "unknown capability", 404, {"error": "unknown_capability"}, path="/v1/other", token=token)
             expect(adapter_port, "unrequested input rejected", 404, {"error": "unknown_capability"}, path=PATH + "?target=other", token=token)
             expect(adapter_port, "mutation denied", 405, {"error": "method_not_allowed"}, method="POST", token=token)
             marker.write_bytes(b"UNEXPECTED\n")
             expect(adapter_port, "unexpected service response", 503, health("unavailable"), token=token)
             marker.write_bytes(MARKER)
+            # Check the service does not expose directory listings or alternate files.
+            check_service = http.client.HTTPConnection("127.0.0.1", service_port, timeout=3)
+            try:
+                check_service.request("GET", "/")
+                response = check_service.getresponse()
+                check(response.status == 404, "unexpected directory access")
+                response.read(4096)
+            finally:
+                check_service.close()
+            print("PASS service path restricted: HTTP 404")
             stop(service)
             expect(adapter_port, "service stopped", 503, health("unavailable"), token=token)
             expect(adapter_port, "unauthorized while service stopped", 401, {"error": "unauthorized"})
@@ -108,6 +143,8 @@ def main():
         finally:
             for process in reversed(processes):
                 stop(process)
+        check(all(process.poll() is not None for process in processes), "child process still running")
+    check(not Path(directory).exists(), "temporary directory was not removed")
     print("PASS cleanup: child processes stopped; temporary service files removed")
     print("DEMO PASS (synthetic local scope; no production or MCP compatibility claim)")
 
