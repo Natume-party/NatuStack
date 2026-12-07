@@ -2,7 +2,7 @@
 
 **Build your own infrastructure for the AI era.**
 
-[简体中文](docs/README.zh-CN.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [References](docs/references.md)
+[简体中文](docs/README.zh-CN.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [References](docs/references.md) · [Practice notes](docs/practice-notes.md)
 
 NatuStack is an early-stage open reference architecture for personal digital infrastructure, designed to bring existing hardware, software, and AI agents together under the owner's control.
 
@@ -40,6 +40,7 @@ The diagram describes intended boundaries, not a deployed platform.
 | [docs/architecture.md](docs/architecture.md) | Architecture and trust boundaries |
 | [docs/roadmap.md](docs/roadmap.md) | Incremental delivery, acceptance criteria and non-goals |
 | [docs/references.md](docs/references.md) | Existing projects and reusable ideas |
+| [docs/practice-notes.md](docs/practice-notes.md) | Sanitized infrastructure lessons and evidence boundaries |
 | [docs/README.zh-CN.md](docs/README.zh-CN.md) | Chinese introduction |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidance |
 | [SECURITY.md](SECURITY.md) | Security and disclosure boundaries |
