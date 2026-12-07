@@ -51,9 +51,13 @@ The diagram describes intended boundaries, not a deployed platform.
 
 ## Open ecosystem
 
-The intended path is openly available specifications, reference implementations and reproducible recipes; optional commercial offerings may include hardware kits, integration and support. Third-party dependencies keep their own licenses. No hardware kit or commercial service is currently announced.
+NatuStack is committed to remaining fully open source: all project specifications, reference implementations, adapters, recipes and documentation will remain openly available. Private deployment data and credentials are not part of the project. Any separate commercial hardware, integration or support services must preserve this commitment. Third-party dependencies keep their own licenses. No hardware kit or commercial service is currently announced.
 
 Contributions and practical, sanitized lab experiences are welcome.
+
+## Community
+
+We recognize and support the [LINUX DO](https://linux.do/) community and its values of sincerity, friendliness, collaboration and professionalism. We welcome open technical discussion and community feedback, and respect its community rules.
 
 ## License
 
