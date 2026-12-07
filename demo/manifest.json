@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "device_id": "demo-node",
+  "role": "synthetic-local-service",
+  "capabilities": [
+    {
+      "id": "service.health.read",
+      "access": "read-only",
+      "authorization": "owner-granted-bearer",
+      "method": "GET",
+      "path": "/v1/health",
+      "inputs": [],
+      "outputs": ["device_id", "capability", "status"]
+    }
+  ]
+}

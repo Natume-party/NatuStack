@@ -1,10 +1,20 @@
 # NatuStack
 
-[English](../README.md) · [架构](architecture.md) · [路线图](roadmap.md) · [生态参考](references.md) · [实践经验](practice-notes.md)
+[English](../README.md) · [架构](architecture.md) · [路线图](roadmap.md) · [生态参考](references.md) · [实践经验](practice-notes.md) · [运行 Demo](../demo/README.md)
 
 **构建属于自己的 AI 时代基础设施。**
 
 NatuStack 是面向个人开发者、小型实验室及技术爱好者的开放式参考架构。它尝试将已有硬件、软件、数据、自动化及 AI 协作能力整合为一套由个人自主掌控、能够持续演进的数字基础设施。
+
+## 先跑一次 Demo
+
+在仓库根目录，使用 Linux 和 Python 3.11+：
+
+```sh
+python3 demo/run_demo.py
+```
+
+一条命令启动合成服务与只读健康适配器，真实执行授权查询、拒绝越权、故障检测、服务重启及清理；无需购买硬件、云服务或 AI 订阅。详见[中英文 Demo 说明](../demo/README.md)。
 
 ## 为什么需要它？
 
@@ -38,7 +48,7 @@ flowchart TD
 
 架构规范、设备能力描述、适配器、部署实践、故障案例和可验证的演示环境；按实际成果逐步加入，不提前承诺完整平台。
 
-当前为 **仓库基础阶段（pre-v0.1）**，尚无可宣称生产可用的软件发行版。
+当前为 **可运行预览阶段（pre-v0.1）**，首个合成环境 Demo 已提供；正式 v0.1 仍需独立复现及审查。尚不是生产级设备管理平台或 MCP 集成。
 
 详见[架构](architecture.md)、[路线图](roadmap.md)、[生态参考](references.md)、[九类脱敏实践经验与真实案例](practice-notes.md)、[贡献规范](../CONTRIBUTING.md)及[安全报告规范](../SECURITY.md)。
 

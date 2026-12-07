@@ -2,11 +2,21 @@
 
 **Build your own infrastructure for the AI era.**
 
-[简体中文](docs/README.zh-CN.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [References](docs/references.md) · [Practice notes](docs/practice-notes.md)
+[简体中文](docs/README.zh-CN.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [References](docs/references.md) · [Practice notes](docs/practice-notes.md) · [Run the demo](demo/README.md)
 
 NatuStack is an early-stage open reference architecture for personal digital infrastructure, designed to bring existing hardware, software, and AI agents together under the owner's control.
 
 A personal computing environment should be more than one computer or an AI subscription. A router, a workstation, a small server, storage, optional cloud resources, and embedded devices can work together as one coherent environment. AI models and providers can change; the owner's infrastructure, data, and knowledge should remain portable.
+
+## Try the first runnable demo
+
+Run from the repository root on a Linux system with Python 3.11+:
+
+```sh
+python3 demo/run_demo.py
+```
+
+The demo launches an isolated synthetic local service and a narrow read-only health adapter, exercises actual authorized/denied HTTP requests, injects failures, restarts the service and cleans up. It needs no external AI provider, paid service, Docker or additional hardware. See [quick start and evidence boundaries](demo/README.md).
 
 ## Design principles
 
@@ -41,13 +51,14 @@ The diagram describes intended boundaries, not a deployed platform.
 | [docs/roadmap.md](docs/roadmap.md) | Incremental delivery, acceptance criteria and non-goals |
 | [docs/references.md](docs/references.md) | Existing projects and reusable ideas |
 | [docs/practice-notes.md](docs/practice-notes.md) | Sanitized infrastructure lessons and evidence boundaries |
+| [demo/README.md](demo/README.md) | Runnable read-only capability demo and acceptance procedure |
 | [docs/README.zh-CN.md](docs/README.zh-CN.md) | Chinese introduction |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidance |
 | [SECURITY.md](SECURITY.md) | Security and disclosure boundaries |
 
 ## Status
 
-**Foundation / pre-v0.1.** This repository currently contains design documentation, not a production-ready control plane. The first milestone is a small, independently reproducible demonstration with a scoped AI-readable health capability, deploy/recovery instructions and verified evidence. No particular provider, OS or hardware is required by the architecture.
+**Runnable preview / pre-v0.1.** The first synthetic local demo is available, with a scoped read-only health capability, deployment/recovery procedure and executable checks. Independent reproduction and review are still required before tagging v0.1. This is not a production-ready control plane or an MCP integration. No particular provider, OS or hardware is required by the architecture.
 
 ## Open ecosystem
 
