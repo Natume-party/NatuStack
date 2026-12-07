@@ -25,7 +25,7 @@ python3 -m examples.run_framework
 python3 -m unittest discover -s tests -v
 ```
 
-An unreleased local Python reference core, module contract and SDK with two reference modules and an independent developer example. Explicit registration, scoped grants/discovery, validation, receipts, disable/remove, and recovery are exercised. No actual MCP transport, untrusted-code sandbox or production control plane. See the [developer guide](docs/module-authoring.md), [design RFC](docs/v0.2-modular-framework.md), [contract](contracts/README.md) and [acceptance scope](docs/v0.2-acceptance.md). The [v0.1.0 release](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) stays unchanged.
+An unreleased local Python reference core, module contract and SDK with two reference modules and an independent developer example. Explicit registration, scoped grants/discovery, validation, receipts, disable/remove, and recovery are exercised. The [optional local MCP stdio bridge](docs/mcp-stdio.md) uses the official MCP Python SDK; the core remains dependency-free. No remote MCP transport, untrusted-code sandbox or production control plane. See the [developer guide](docs/module-authoring.md), [design RFC](docs/v0.2-modular-framework.md), [contract](contracts/README.md) and [acceptance scope](docs/v0.2-acceptance.md). The [v0.1.0 release](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) stays unchanged.
 
 ## Design principles
 

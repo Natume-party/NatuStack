@@ -1,0 +1,45 @@
+name: MCP stdio acceptance
+
+on:
+  push:
+    branches: [main, feat/v0.2-mcp-stdio]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  stdio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch exact public source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin https://github.com/Natume-party/NatuStack.git
+          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+      - name: Core regression before optional install
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 -m venv "$RUNNER_TEMP/natustack-mcp"
+          py="$RUNNER_TEMP/natustack-mcp/bin/python"
+          "$py" --version
+          "$py" -m unittest discover -s tests -v
+          "$py" -O -m unittest discover -s tests -v
+          "$py" -m examples.run_framework
+          "$py" demo/run_demo.py
+      - name: Install exact optional wheel lock and verify official client
+        shell: bash
+        run: |
+          set -euo pipefail
+          py="$RUNNER_TEMP/natustack-mcp/bin/python"
+          "$py" -m pip install --require-hashes --only-binary=:all: -r requirements-mcp-linux-py312.txt
+          "$py" -m pip check
+          "$py" -c 'from importlib.metadata import version; print("mcp", version("mcp"))'
+          "$py" -m unittest discover -s tests_mcp -v
+          "$py" -O -m unittest discover -s tests_mcp -v

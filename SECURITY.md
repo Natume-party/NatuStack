@@ -2,7 +2,7 @@
 
 NatuStack v0.1 is a synthetic loopback-only reference and does not maintain a production-ready control plane.
 
-The unreleased v0.2 local framework candidate accepts only explicitly registered trusted in-process Python modules. Its scoped grants and validation are not a sandbox, hard cancellation, remote authentication or concurrency guarantee. The owner administration methods must not be exposed to untrusted callers. No automatic plugin downloading, arbitrary command execution or mutation is provided. The system-status fixture is synthetic unless the owner opts in to a coarse Linux CPU-count band; avoid publishing local output without consent.
+The unreleased v0.2 local framework candidate accepts only explicitly registered trusted in-process Python modules. Its scoped grants and validation are not a sandbox, hard cancellation, remote authentication or concurrency guarantee. The owner administration methods must not be exposed to untrusted callers. No automatic plugin downloading, arbitrary command execution or mutation is provided. The optional [MCP stdio adapter](docs/mcp-stdio.md) uses a separately hash-pinned official SDK and an explicitly owner-launched in-memory grant. It opens no remote MCP listener, is not a remote identity provider, and must not be shared with untrusted clients. The system-status fixture is synthetic unless the owner opts in to a coarse Linux CPU-count band; avoid publishing local output without consent.
 
 ## Reporting
 

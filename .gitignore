@@ -17,3 +17,6 @@ node_modules/
 dist/
 .DS_Store
 Thumbs.db
+
+# Optional MCP environment
+.venv-mcp/
