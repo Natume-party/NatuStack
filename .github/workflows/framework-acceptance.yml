@@ -1,0 +1,39 @@
+name: Framework acceptance
+
+on:
+  push:
+    branches: [main, design/v0.2-modular-framework]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  framework:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin https://github.com/Natume-party/NatuStack.git
+          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+      - name: Contract and reference acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -m unittest discover -s tests -v
+          python3 -O -m unittest discover -s tests -v
+          python3 -m examples.run_framework
+          python3 -O -m examples.run_framework
+      - name: Legacy v0.1 regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 demo/run_demo.py
+          python3 -O demo/run_demo.py
