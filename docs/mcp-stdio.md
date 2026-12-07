@@ -1,6 +1,6 @@
 # Optional local MCP adapter / 可选本地 MCP 接入
 
-The v0.2 development candidate uses the official [MCP Python SDK v2.3.0](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0)
+The v0.2 reference uses the official [MCP Python SDK v2.3.0](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0)
 (MIT; installed separately) for protocol framing, initialization, tool discovery
 and tool calls. NatuStack maps its existing capability contract to MCP tool
 schemas, then sends every call through the same Core and OwnerPolicy. It does
@@ -14,6 +14,7 @@ From the repository root, on Linux x86_64 and CPython 3.12:
 python3.12 -m venv .venv-mcp
 .venv-mcp/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-mcp-linux-py312.txt
 .venv-mcp/bin/python -m pip check
+.venv-mcp/bin/python -m examples.run_mcp_demo
 .venv-mcp/bin/python -m unittest discover -s tests_mcp -v
 .venv-mcp/bin/python -O -m unittest discover -s tests_mcp -v
 ```
@@ -25,7 +26,7 @@ require only the standard library. No dependency is vendored. See the upstream
 pinning is not a full dependency security audit. Re-review the lock and rerun
 acceptance whenever the upstream supported release or a dependency changes.
 
-The official SDK test launches the server as a subprocess, negotiates MCP, lists
+The MCP demo prints discovered tools, two synthetic successes, a denied scope, and an invalid-input receipt, followed by `MCP DEMO PASS`. No model or real system information is required. The official SDK test launches the server as a subprocess, negotiates MCP, lists
 tools and invokes them without an AI subscription or remote service. Example
 local MCP client configuration (replace both absolute paths; exact config key
 may differ by client):
@@ -82,6 +83,6 @@ deployment, remote access or signed receipts.
 
 复用官方 MCP Python SDK，NatuStack 只实现一层契约映射。Core 仍是唯一权限
 与参数校验入口。独立依赖锁包含精确版本与哈希，不影响无第三方依赖的核心。
-默认只读且合成数据，所有者启动时必须显式指定能力，票据短时有效、不会出现在
+运行上方 `examples.run_mcp_demo` 即可观察真实发现、授权、拒绝及回执。默认只读且合成数据，所有者启动时必须显式指定能力，票据短时有效、不会出现在
 工具回复中。实际官方 SDK 客户端测试覆盖发现、调用、越权、非法输入、到期、
 禁用及注销失效。当前只支持本地 stdio，非远程认证、代码沙箱或生产控制面。

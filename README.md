@@ -18,14 +18,14 @@ python3 demo/run_demo.py
 
 The demo launches an isolated synthetic local service and a narrow read-only health adapter, exercises actual authorized/denied HTTP requests, injects failures, restarts the service and cleans up. It needs no external AI provider, paid service, Docker or additional hardware. See [quick start and evidence boundaries](demo/README.md).
 
-## v0.2 development candidate — modular reference
+## v0.2 — modular reference
 
 ```sh
 python3 -m examples.run_framework
 python3 -m unittest discover -s tests -v
 ```
 
-An unreleased local Python reference core, module contract and SDK with two reference modules and an independent developer example. Explicit registration, scoped grants/discovery, validation, receipts, disable/remove, and recovery are exercised. The [optional local MCP stdio bridge](docs/mcp-stdio.md) uses the official MCP Python SDK; the core remains dependency-free. No remote MCP transport, untrusted-code sandbox or production control plane. See the [developer guide](docs/module-authoring.md), [design RFC](docs/v0.2-modular-framework.md), [contract](contracts/README.md) and [acceptance scope](docs/v0.2-acceptance.md). The [v0.1.0 release](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) stays unchanged.
+A local Python reference core, module contract and SDK with two reference modules and an independent developer example. Explicit registration, scoped grants/discovery, validation, receipts, disable/remove, and recovery are exercised. The [optional local MCP stdio bridge](docs/mcp-stdio.md) uses the official MCP Python SDK; the core remains dependency-free. No remote MCP transport, untrusted-code sandbox or production control plane. See the [developer guide](docs/module-authoring.md), [design RFC](docs/v0.2-modular-framework.md), [contract](contracts/README.md) and [acceptance scope](docs/v0.2-acceptance.md). Reproduce real local MCP discovery, authorized calls and denial with the [one-command MCP client demo](docs/mcp-stdio.md). The [v0.1.0 release](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) stays unchanged.
 
 ## Design principles
 
@@ -56,7 +56,9 @@ The diagram describes intended boundaries, not a deployed platform.
 
 | Path | Purpose |
 | --- | --- |
-| [docs/module-authoring.md](docs/module-authoring.md) | v0.2 candidate module guide |
+| [docs/module-authoring.md](docs/module-authoring.md) | v0.2 module guide |
+| [docs/mcp-stdio.md](docs/mcp-stdio.md) | Optional official SDK and executable local client demo |
+| [docs/v0.2-release-review.md](docs/v0.2-release-review.md) | Bounded source, dependency and release review |
 | [contracts/README.md](contracts/README.md) | Versioned local capability contract |
 | [docs/architecture.md](docs/architecture.md) | Architecture and trust boundaries |
 | [docs/roadmap.md](docs/roadmap.md) | Incremental delivery, acceptance criteria and non-goals |
@@ -69,7 +71,7 @@ The diagram describes intended boundaries, not a deployed platform.
 
 ## Status
 
-**v0.1 — Minimal reproducible reference.** The first synthetic local demo includes a scoped read-only health capability, deployment/recovery procedure and executable checks. A clean GitHub-hosted runner independently reproduced the documented command, and the bounded privacy/license review completed. See [test evidence](demo/TEST-RESULTS.md) and [release review](demo/RELEASE-REVIEW.md); community human reproduction is welcome. This is not a production-ready control plane or an MCP integration. No particular provider, OS or hardware is required by the architecture.
+**v0.1 — Historical minimal reproducible reference.** The first synthetic local demo includes a scoped read-only health capability, deployment/recovery procedure and executable checks. A clean GitHub-hosted runner independently reproduced the documented command, and the bounded privacy/license review completed. See [test evidence](demo/TEST-RESULTS.md) and [release review](demo/RELEASE-REVIEW.md); community human reproduction is welcome. This is not a production-ready control plane or an MCP integration. No particular provider, OS or hardware is required by the architecture.
 
 ## Open ecosystem
 

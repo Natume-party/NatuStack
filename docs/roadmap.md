@@ -22,12 +22,12 @@ v0.1 reference: [demo/README.md](../demo/README.md). All seven engineering accep
 
 Acceptance: another person can reproduce the demo without access to the original private lab; tests and known limits are documented. The demo does not imply production security or arbitrary node-management capabilities.
 
-## v0.2 — modular framework (development candidate)
+## v0.2 — modular framework
 
 - Versioned module/capability contract, lightweight local core and SDK.
 - Two reference modules and an independent developer example using the same public API.
 - Scoped grant lifecycle, deterministic validation, discovery, bounded results and minimal receipts.
-- Clean-runner evidence and legacy v0.1 regression; exact-commit review before release.
+- Clean-runner evidence, legacy v0.1 regression and bounded [release review](v0.2-release-review.md).
 - Optional [local MCP stdio bridge](mcp-stdio.md) using the official SDK has distinct acceptance; broader device roles and remote transport remain separate gates.
 
 See [development task #4](https://github.com/Natume-party/NatuStack/issues/4), [design RFC](v0.2-modular-framework.md), [developer guide](module-authoring.md) and [acceptance scope](v0.2-acceptance.md). Do not claim a v0.2 release or production capabilities before the corresponding gates are met.

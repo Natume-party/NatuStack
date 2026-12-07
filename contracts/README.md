@@ -1,6 +1,6 @@
-# Module contract v1 (v0.2 development candidate)
+# Module contract v1 (v0.2 reference)
 
-The executable implementation is [natustack/contracts.py](../natustack/contracts.py), [SDK](../natustack/sdk.py), [Core](../natustack/core.py). This contract is a local Python API, not a JSON Schema interpreter, an HTTP wire protocol, an MCP server or a stable released API. The design RFC's JSON is illustrative. Review compatibility before stabilizing the v0.2 release.
+The executable implementation is [natustack/contracts.py](../natustack/contracts.py), [SDK](../natustack/sdk.py), [Core](../natustack/core.py). This contract is a local Python API, not a JSON Schema interpreter, an HTTP wire protocol, an MCP server or a stable production API. The design RFC's JSON is illustrative. Future changes require compatibility review; the reference does not promise long-term API stability.
 
 ## Module metadata
 
@@ -33,7 +33,7 @@ Owner code explicitly constructs a `Core(OwnerPolicy())`, selects trusted module
 
 A receipt contains only core-generated request ID, known authorized module/capability ID (otherwise null), contract version, outcome and elapsed milliseconds; no grant token, exception text, raw request or raw result. The separate successful data object is bounded by the declared schema. This is an ephemeral in-process receipt, not durable, tamper-evident or signed audit storage. An owner may choose what to do with receipts; the core does not transmit or persist them.
 
-A deadline is **cooperative**: the dispatcher detects overrun when a handler returns, not forcibly stops a blocked Python handler. Reference handlers bound ordinary I/O or check the deadline. It is not a hard cancellation or sandbox guarantee. Concurrent calls, remote identities/transports, multi-device enrollment, untrusted modules and writes stay outside this candidate.
+A deadline is **cooperative**: the dispatcher detects overrun when a handler returns, not forcibly stops a blocked Python handler. Reference handlers bound ordinary I/O or check the deadline. It is not a hard cancellation or sandbox guarantee. Concurrent calls, remote identities/transports, multi-device enrollment, untrusted modules and writes stay outside this reference.
 
 ## Compatibility
 
