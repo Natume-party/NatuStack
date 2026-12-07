@@ -1,10 +1,10 @@
 # Security
 
-NatuStack is in the design/foundation stage and does not currently maintain a production-ready release.
+NatuStack v0.1 is a synthetic loopback-only reference and does not maintain a production-ready control plane.
 
 ## Reporting
 
-Do not create a public issue containing credentials, sensitive deployment details or a working exploit against a private system. Use GitHub's private vulnerability reporting if enabled. If it is unavailable, open an issue requesting a private reporting channel without including sensitive details.
+Do not create a public issue containing credentials, sensitive deployment details or a working exploit against a private system. Use GitHub's private vulnerability reporting via this repository's Security tab (enabled). If it is unavailable, open an issue requesting a private reporting channel without including sensitive details.
 
 Include affected commit/version, sanitized reproduction, impact, and suggested mitigation when a confidential channel has been established.
 

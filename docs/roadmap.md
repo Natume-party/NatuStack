@@ -15,10 +15,10 @@ Milestones are gated by working evidence rather than dates. Not all proposed fea
 - [x] Provide one read-only health adapter with a documented authorization contract and interchangeable client interface.
 - [x] Demonstrate authorized health query and an unauthorized request being rejected; external AI is optional.
 - [x] Document redeployment/rollback and verify recovery after intentionally stopping the synthetic service.
-- [ ] Reproduce from a fresh environment following only published steps, record exact version/commit and results.
-- [ ] Review public artifacts for sensitive data and third-party license obligations before tagging v0.1.
+- [x] Reproduce from a fresh environment following only published steps, record exact version/commit and results.
+- [x] Review public artifacts for sensitive data and third-party license obligations as the v0.1 release gate.
 
-Runnable preview: [demo/README.md](../demo/README.md). The first five items passed the synthetic local scope; independent reproduction and final license/privacy review remain open. See [test evidence](../demo/TEST-RESULTS.md).
+v0.1 reference: [demo/README.md](../demo/README.md). All seven engineering acceptance items are satisfied within the synthetic reference scope, including a clean externally hosted automated run and the bounded license/privacy review. See [test evidence](../demo/TEST-RESULTS.md) and [release review](../demo/RELEASE-REVIEW.md). Independent community human reproduction remains welcome.
 
 Acceptance: another person can reproduce the demo without access to the original private lab; tests and known limits are documented. The demo does not imply production security or arbitrary node-management capabilities.
 

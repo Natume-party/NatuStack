@@ -1,4 +1,4 @@
-# NatuStack: first runnable demo (pre-v0.1)
+# NatuStack v0.1: minimal runnable reference
 
 [中文](#中文快速开始)
 
@@ -69,7 +69,7 @@ The runner manages the child processes and temporary directory even when an asse
 
 ## 中文快速开始
 
-这是一份 **pre-v0.1 可运行参考样机**，不是生产级设备管理平台。仅需 Linux 与 Python 3.11+，无需安装第三方包，不需要账号、API Key、付费服务或新增硬件。
+这是一份 **v0.1 可运行参考样机**，不是生产级设备管理平台。仅需 Linux 与 Python 3.11+，无需安装第三方包，不需要账号、API Key、付费服务或新增硬件。
 
 在仓库根目录运行：
 
@@ -79,4 +79,4 @@ python3 demo/run_demo.py
 
 脚本在本机临时环境启动两个独立进程：一个合成服务及一个仅开放只读健康能力的适配器。随机临时授权、能力清单、真实 HTTP 调用、缺失/错误授权拒绝、越权输入/写操作拒绝、异常结果、服务停止与恢复、清理均有断言。全部通过才输出 `DEMO PASS`。不会访问真实硬件状态、配置、网络策略或私有文件。
 
-**当前不是 MCP 服务**：HTTP 客户端接口与授权边界已可运行，未来可将受限能力接入 MCP 或其他 AI 工具，但不得把模型调用当作授权。外部独立复现及正式 v0.1 发布仍待验收。
+**当前不是 MCP 服务**：HTTP 客户端接口与授权边界已可运行，未来可将受限能力接入 MCP 或其他 AI 工具，但不得把模型调用当作授权。已在独立 GitHub 托管运行器按公开步骤复现成功；仍欢迎其他开发者自行复现并反馈。

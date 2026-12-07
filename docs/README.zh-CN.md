@@ -48,7 +48,7 @@ flowchart TD
 
 架构规范、设备能力描述、适配器、部署实践、故障案例和可验证的演示环境；按实际成果逐步加入，不提前承诺完整平台。
 
-当前为 **可运行预览阶段（pre-v0.1）**，首个合成环境 Demo 已提供；正式 v0.1 仍需独立复现及审查。尚不是生产级设备管理平台或 MCP 集成。
+当前为 **v0.1 最小可复现参考版本**，合成环境 Demo 已通过本地及全新 GitHub 托管运行器验收，并完成限定范围的脱敏与许可审查。欢迎社区独立复现。详见[测试证据](../demo/TEST-RESULTS.md)及[发布审查](../demo/RELEASE-REVIEW.md)。尚不是生产级设备管理平台或 MCP 集成。
 
 详见[架构](architecture.md)、[路线图](roadmap.md)、[生态参考](references.md)、[九类脱敏实践经验与真实案例](practice-notes.md)、[贡献规范](../CONTRIBUTING.md)及[安全报告规范](../SECURITY.md)。
 

@@ -58,7 +58,7 @@ The diagram describes intended boundaries, not a deployed platform.
 
 ## Status
 
-**Runnable preview / pre-v0.1.** The first synthetic local demo is available, with a scoped read-only health capability, deployment/recovery procedure and executable checks. Independent reproduction and review are still required before tagging v0.1. This is not a production-ready control plane or an MCP integration. No particular provider, OS or hardware is required by the architecture.
+**v0.1 — Minimal reproducible reference.** The first synthetic local demo includes a scoped read-only health capability, deployment/recovery procedure and executable checks. A clean GitHub-hosted runner independently reproduced the documented command, and the bounded privacy/license review completed. See [test evidence](demo/TEST-RESULTS.md) and [release review](demo/RELEASE-REVIEW.md); community human reproduction is welcome. This is not a production-ready control plane or an MCP integration. No particular provider, OS or hardware is required by the architecture.
 
 ## Open ecosystem
 

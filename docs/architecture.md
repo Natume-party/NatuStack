@@ -1,6 +1,6 @@
 # Reference architecture
 
-Status: proposed design, pre-v0.1. Interfaces are not stable.
+Status: v0.1 minimal reference, with later architectural layers proposed. Interfaces are not stable.
 
 ## Layers and responsibilities
 

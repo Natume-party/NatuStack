@@ -79,7 +79,7 @@ def health(status):
 
 def main():
     load_manifest(HERE / "manifest.json")
-    print("NatuStack pre-v0.1 | synthetic local reference")
+    print("NatuStack v0.1 | synthetic local reference")
     print("PASS manifest: only declared read-only capability")
     token = secrets.token_urlsafe(32)
     # Do not inherit unrelated secrets into the synthetic child environment.
