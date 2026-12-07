@@ -57,7 +57,7 @@ def build_server(core, token):
                               structured_content=envelope,
                               is_error=result.receipt.outcome != "success")
 
-    return Server("NatuStack", version="0.2.0-candidate",
+    return Server("NatuStack", version="0.2.0",
                   on_list_tools=list_tools, on_call_tool=call_tool)
 
 

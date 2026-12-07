@@ -16,14 +16,14 @@ python3 demo/run_demo.py
 
 一条命令启动合成服务与只读健康适配器，真实执行授权查询、拒绝越权、故障检测、服务重启及清理；无需购买硬件、云服务或 AI 订阅。详见[中英文 Demo 说明](../demo/README.md)。
 
-## v0.2 开发候选：模块化参考框架
+## v0.2：模块化参考框架
 
 ```sh
 python3 -m examples.run_framework
 python3 -m unittest discover -s tests -v
 ```
 
-候选版本已包含本地最小 Core、模块契约及 SDK、两类参考模块与独立开发者示例；默认合成数据，真实 Linux 粗粒度状态需要显式启用。验证显式注册、授权、能力发现、输入输出校验、回执、禁用移除和恢复。不代表已正式发布 v0.2，另含[可选本地 MCP stdio 接入](mcp-stdio.md)，复用官方 SDK，不改变 Core 的无第三方依赖属性；不提供远程 MCP、第三方代码沙箱或生产平台。参阅[模块开发指南](module-authoring.md)、[设计草案](v0.2-modular-framework.md)、[能力契约](../contracts/README.md)、[验收边界](v0.2-acceptance.md)。正式 [v0.1.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) 不变。
+v0.2 已包含本地最小 Core、模块契约及 SDK、两类参考模块与独立开发者示例；默认合成数据，真实 Linux 粗粒度状态需要显式启用。验证显式注册、授权、能力发现、输入输出校验、回执、禁用移除和恢复。另含[可选本地 MCP stdio 接入](mcp-stdio.md)，复用官方 SDK，不改变 Core 的无第三方依赖属性；不提供远程 MCP、第三方代码沙箱或生产平台。完成可选依赖安装后，可执行一条命令演示实际 MCP 工具发现、授权调用和越权拒绝，详见[本地 MCP 快速开始](mcp-stdio.md)。参阅[模块开发指南](module-authoring.md)、[设计草案](v0.2-modular-framework.md)、[能力契约](../contracts/README.md)、[验收边界](v0.2-acceptance.md)。历史 [v0.1.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) 不变。
 
 ## 为什么需要它？
 
@@ -57,7 +57,7 @@ flowchart TD
 
 架构规范、设备能力描述、适配器、部署实践、故障案例和可验证的演示环境；按实际成果逐步加入，不提前承诺完整平台。
 
-当前为 **v0.1 最小可复现参考版本**，合成环境 Demo 已通过本地及全新 GitHub 托管运行器验收，并完成限定范围的脱敏与许可审查。欢迎社区独立复现。详见[测试证据](../demo/TEST-RESULTS.md)及[发布审查](../demo/RELEASE-REVIEW.md)。尚不是生产级设备管理平台或 MCP 集成。
+历史 **v0.1 最小可复现参考版本**，合成环境 Demo 已通过本地及全新 GitHub 托管运行器验收，并完成限定范围的脱敏与许可审查。欢迎社区独立复现。详见[测试证据](../demo/TEST-RESULTS.md)及[发布审查](../demo/RELEASE-REVIEW.md)。该历史版本不是生产级设备管理平台或 MCP 集成；v0.2 的本地 MCP 验收和边界见[专项说明](mcp-stdio.md)与[发布审查](v0.2-release-review.md)。
 
 详见[架构](architecture.md)、[路线图](roadmap.md)、[生态参考](references.md)、[九类脱敏实践经验与真实案例](practice-notes.md)、[贡献规范](../CONTRIBUTING.md)及[安全报告规范](../SECURITY.md)。
 

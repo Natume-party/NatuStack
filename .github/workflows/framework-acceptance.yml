@@ -2,7 +2,7 @@ name: Framework acceptance
 
 on:
   push:
-    branches: [main, design/v0.2-modular-framework]
+    branches: [main, release/v0.2.0, design/v0.2-modular-framework]
   workflow_dispatch:
 
 permissions: {}

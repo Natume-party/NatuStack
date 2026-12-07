@@ -2,7 +2,7 @@ name: MCP stdio acceptance
 
 on:
   push:
-    branches: [main, feat/v0.2-mcp-stdio]
+    branches: [main, release/v0.2.0, feat/v0.2-mcp-stdio]
   workflow_dispatch:
 
 permissions: {}
@@ -41,5 +41,7 @@ jobs:
           "$py" -m pip install --require-hashes --only-binary=:all: -r requirements-mcp-linux-py312.txt
           "$py" -m pip check
           "$py" -c 'from importlib.metadata import version; print("mcp", version("mcp"))'
+          "$py" -m examples.run_mcp_demo
+          "$py" -O -m examples.run_mcp_demo
           "$py" -m unittest discover -s tests_mcp -v
           "$py" -O -m unittest discover -s tests_mcp -v

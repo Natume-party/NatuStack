@@ -1,6 +1,6 @@
 # v0.2 modular framework — developer quick start / 模块开发指南
 
-**Development candidate (unreleased).** Use Linux and Python 3.11+ from the repository root. No dependency install, hardware purchase, external AI, account or cloud is required.
+**Local reference implementation (v0.2).** Use Linux and Python 3.11+ from the repository root. No dependency install, hardware purchase, external AI, account or cloud is required.
 
 ```sh
 python3 -m examples.run_framework
@@ -60,6 +60,6 @@ Adding a module requires only its own implementation plus explicit registration 
 
 ## 中文快速开始
 
-在仓库根目录执行上面的三条命令。前两条验证 v0.2 候选框架和模块契约，第三条复测已发布 v0.1 的原演示。默认只用合成数据；真正的 Linux 本地状态必须显式加 `--local-system`，也只返回逻辑 CPU 数量区间，不是完整设备清单。输出包含模块/能力、结果状态和最小回执，授权票据不打印。
+在仓库根目录执行上面的三条命令。前两条验证 v0.2 参考框架和模块契约，第三条复测已发布 v0.1 的原演示。默认只用合成数据；真正的 Linux 本地状态必须显式加 `--local-system`，也只返回逻辑 CPU 数量区间，不是完整设备清单。输出包含模块/能力、结果状态和最小回执，授权票据不打印。
 
 第三方开发者按上面的 SDK 模板声明模块及能力、写处理函数，并经所有者显式注册即可；不修改 Core。未知/禁用模块、版本冲突、越权、非法输入及不合规输出会被拒绝。请注意接口只是可信进程内参考实现，不是隔离沙箱、硬超时取消或生产级控制面。可选的[本地 MCP stdio 接入](mcp-stdio.md)共享相同的 Core 与 SDK，不提供远程访问。原有网络及真实服务无需改动。
