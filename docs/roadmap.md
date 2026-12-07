@@ -28,7 +28,7 @@ Acceptance: another person can reproduce the demo without access to the original
 - Two reference modules and an independent developer example using the same public API.
 - Scoped grant lifecycle, deterministic validation, discovery, bounded results and minimal receipts.
 - Clean-runner evidence and legacy v0.1 regression; exact-commit review before release.
-- Optional transport/MCP bridge and broader device roles remain separate gates.
+- Optional [local MCP stdio bridge](mcp-stdio.md) using the official SDK has distinct acceptance; broader device roles and remote transport remain separate gates.
 
 See [development task #4](https://github.com/Natume-party/NatuStack/issues/4), [design RFC](v0.2-modular-framework.md), [developer guide](module-authoring.md) and [acceptance scope](v0.2-acceptance.md). Do not claim a v0.2 release or production capabilities before the corresponding gates are met.
 

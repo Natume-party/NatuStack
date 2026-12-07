@@ -23,7 +23,7 @@ python3 -m examples.run_framework
 python3 -m unittest discover -s tests -v
 ```
 
-候选版本已包含本地最小 Core、模块契约及 SDK、两类参考模块与独立开发者示例；默认合成数据，真实 Linux 粗粒度状态需要显式启用。验证显式注册、授权、能力发现、输入输出校验、回执、禁用移除和恢复。不代表已正式发布 v0.2，也不是 MCP 服务、第三方代码沙箱或生产平台。参阅[模块开发指南](module-authoring.md)、[设计草案](v0.2-modular-framework.md)、[能力契约](../contracts/README.md)、[验收边界](v0.2-acceptance.md)。正式 [v0.1.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) 不变。
+候选版本已包含本地最小 Core、模块契约及 SDK、两类参考模块与独立开发者示例；默认合成数据，真实 Linux 粗粒度状态需要显式启用。验证显式注册、授权、能力发现、输入输出校验、回执、禁用移除和恢复。不代表已正式发布 v0.2，另含[可选本地 MCP stdio 接入](mcp-stdio.md)，复用官方 SDK，不改变 Core 的无第三方依赖属性；不提供远程 MCP、第三方代码沙箱或生产平台。参阅[模块开发指南](module-authoring.md)、[设计草案](v0.2-modular-framework.md)、[能力契约](../contracts/README.md)、[验收边界](v0.2-acceptance.md)。正式 [v0.1.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) 不变。
 
 ## 为什么需要它？
 
