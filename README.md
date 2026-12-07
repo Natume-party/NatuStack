@@ -1,2 +1,59 @@
 # NatuStack
-Open, hardware-software personal infrastructure for the AI era. Local-first, modular, reproducible, and AI-ready.
+
+**Build your own infrastructure for the AI era.**
+
+[简体中文](docs/README.zh-CN.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [References](docs/references.md)
+
+NatuStack is an early-stage open reference architecture for personal digital infrastructure, designed to bring existing hardware, software, and AI agents together under the owner's control.
+
+A personal computing environment should be more than one computer or an AI subscription. A router, a workstation, a small server, storage, optional cloud resources, and embedded devices can work together as one coherent environment. AI models and providers can change; the owner's infrastructure, data, and knowledge should remain portable.
+
+## Design principles
+
+- **Owner control:** the owner decides which resources and actions are authorized.
+- **Local-first, cloud-optional:** keep sensitive data and essential operations local where practical; use cloud services intentionally.
+- **Hardware + software:** integrate existing heterogeneous devices rather than require proprietary hardware or a custom OS.
+- **AI-ready, model-agnostic:** expose explicitly scoped capabilities through pluggable interfaces; AI is not the authority.
+- **Reproducibility:** version configuration, document prerequisites, verify outcomes and recovery.
+- **Reuse before building:** leverage mature tools where their licenses and capabilities fit.
+- **Accessible:** start with the hardware you have; scale only when evidence justifies it.
+
+## Reference architecture
+
+```mermaid
+flowchart TD
+    Owner[Owner] --> AI[Local or cloud AI / human tools]
+    AI --> Policy[Identity and scoped authorization]
+    Policy --> Capability[Device registry and capability adapters]
+    Capability --> Services[Development, storage, automation, services]
+    Services --> Nodes[Gateway, workstation, server, storage, optional cloud and IoT]
+    Nodes --> Evidence[Health, receipts, backups and recovery]
+    Evidence --> Owner
+```
+
+The diagram describes intended boundaries, not a deployed platform.
+
+## Repository
+
+| Path | Purpose |
+| --- | --- |
+| [docs/architecture.md](docs/architecture.md) | Architecture and trust boundaries |
+| [docs/roadmap.md](docs/roadmap.md) | Incremental delivery, acceptance criteria and non-goals |
+| [docs/references.md](docs/references.md) | Existing projects and reusable ideas |
+| [docs/README.zh-CN.md](docs/README.zh-CN.md) | Chinese introduction |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidance |
+| [SECURITY.md](SECURITY.md) | Security and disclosure boundaries |
+
+## Status
+
+**Foundation / pre-v0.1.** This repository currently contains design documentation, not a production-ready control plane. The first milestone is a small, independently reproducible demonstration with a scoped AI-readable health capability, deploy/recovery instructions and verified evidence. No particular provider, OS or hardware is required by the architecture.
+
+## Open ecosystem
+
+The intended path is openly available specifications, reference implementations and reproducible recipes; optional commercial offerings may include hardware kits, integration and support. Third-party dependencies keep their own licenses. No hardware kit or commercial service is currently announced.
+
+Contributions and practical, sanitized lab experiences are welcome.
+
+## License
+
+Original repository materials are licensed under [Apache-2.0](LICENSE), unless otherwise specified. Third-party materials retain their respective licenses.
