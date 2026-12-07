@@ -43,6 +43,8 @@ flowchart LR
 
 A passing probe establishes only the expected synthetic marker, not device identity, real hardware health, arbitrary task execution or production security.
 
+[Read the actual local test evidence](TEST-RESULTS.md).
+
 ## Interface and files
 
 - [manifest.json](manifest.json): versioned synthetic device identity, role, one strictly declared capability.
