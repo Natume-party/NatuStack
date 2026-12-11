@@ -44,6 +44,8 @@ Goal: extend the v0.2 contract with practical, read-only Homelab inspection modu
 
 Non-goals for v0.3: no remote MCP listener, no automated mutation of production routers/firewalls/storage, no untrusted third-party plugin sandbox, and no mandatory cloud or hardware dependency.
 
+See [v0.3 planning task #9](https://github.com/Natume-party/NatuStack/issues/9) for discussion and acceptance tracking.
+
 ## Later — exploration
 
 Optional voice/embedded device interfaces, broader hardware roles, portable knowledge/configuration, integration kits and support. Only advance after v0.1 is independently usable.
