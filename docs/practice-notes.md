@@ -37,6 +37,25 @@ These cases summarize observations from separate, private lab experiments. They 
 - **Candidate hardening:** Local synthetic/runtime tests of an enrollment-management candidate exercised single-winner ticket consumption, monotonic revocation epochs, rejection of older tickets and atomic state/audit updates. This candidate was not deployed or independently accepted on all real devices.
 - **Public reproduction target:** Use mock identities and a harmless Echo payload. Test fresh and expired grants, concurrent replay, revoked credentials, wrong scope, mismatched digests, and independent readback. Record which steps ran and which were stopped or remain untested.
 
+### Case 3 — Gateway-hosted containers vs. transparent proxy policy routing
+
+- **Symptom:** Installing a container runtime on a Linux gateway that also runs bridge-level transparent proxy rules broke LAN client policy routing, even though gateway-local checks still appeared healthy.
+- **Cause:** The container runtime package pulled in `br_netfilter` sysctl defaults (`bridge-nf-call-iptables=1`) and default container firewall chain management, causing bridged LAN traffic to traverse unintended filter/NAT paths instead of the existing transparent-proxy routing table.
+- **Lesson:** Treat a gateway hosting containers as a shared blast radius. Disable container firewall takeover when an explicit host firewall owns the policy, persist `bridge-nf-call-iptables=0` and `bridge-nf-call-ip6tables=0` across reboots, run gateway-side services bound strictly to internal or tunnel interfaces (zero WAN listen), and verify both policy routing and reboot survival as separate gates.
+- **Public reproduction target:** In an isolated virtual router + LAN client testbed, baseline policy-routing and firewall counters before installing a container runtime, apply explicit isolation settings, reboot the guest router, and verify zero WAN port exposure plus unchanged client routing afterwards.
+
+### Case 4 — Direct-play media sharing, mount-level write boundaries, and empty-directory watchers
+
+- **Symptom:** Hosting a lightweight media server on a low-power gateway without hardware video-transcoding devices risks CPU saturation if clients trigger server-side transcoding. Separately, initializing a media library on an initially empty mount caused the service's file watcher to skip attaching `inotify`, leaving newly copied files invisible to clients until a manual rescan.
+- **Lesson:** Match workload placement to hardware capability: disable server-side audio/video transcoding when client devices support direct hardware decoding, and enforce write boundaries at the mount layer (read-only mount for shared family archives, read-write only for a disposable media directory with admin-scoped cleanup) rather than relying solely on UI permissions. Never rely exclusively on container `inotify` over network file shares; pair realtime monitoring with a lightweight periodic incremental scan and test non-ASCII folder/file naming explicitly.
+- **Public reproduction target:** Use a synthetic container with one read-write mount and one read-only mount containing sample non-ASCII media filenames. Verify zero transcode invocation, confirmed deletion failure on the read-only mount, and automatic discovery of files added after initial startup.
+
+### Case 5 — Per-client tunnel MTU tuning, client kill-switch collisions, and direct-access transport checks
+
+- **Symptom:** Three distinct remote-access failure modes surfaced across mixed client networks: (1) a single tunnel MTU caused silent large-packet drops on cellular paths while looking fine on small pings; (2) enabling a desktop VPN client's full-tunnel kill-switch while a local split-proxy or stale route remained active allowed overseas destinations through the tunnel while silently blocking domestic traffic; (3) reviewing an open-source remote-desktop tool's source code revealed its "direct IP" path disabled application-layer encryption even though relayed sessions were encrypted.
+- **Lesson:** Tune tunnel MTU per link class (smaller MTU for cellular/mobile clients, standard tunnel MTU for broadband endpoints) and test with don't-fragment (`DF`) probes rather than small ICMP pings. When debugging asymmetric client failures, inspect gateway flow logs first to distinguish "dropped at gateway" from "never left the client." Finally, never assume a direct-connection mode inherits the encryption guarantees of a tool's relayed mode—read the source or wrap direct access inside an authenticated encrypted tunnel.
+- **Public reproduction target:** Reproduce in a synthetic lab with configurable link MTU (`DF` probe comparison), a simulated client-side split-route conflict, and an explicit transport-encryption verification checklist before approving any remote-access tool.
+
 ## Publication and evidence levels
 
 - **Guidance** — a transferable design lesson or test method; not a claim of support.
@@ -59,11 +78,17 @@ These notes are guidance. They do not establish that NatuStack has implemented t
 - **变更与回退**：不能只看命令或测试成功；需要故障注入、幂等与真实状态恢复证据。
 - **资源复用**：优先利用现有软硬件及适配工具，按真实需求与证据扩展。
 
-### 两个脱敏真实案例
+### 五个脱敏真实案例
 
 **案例一：HTTP 出口正常，不代表 WebRTC 路径正确。** 实际浏览器的单一及混合 STUN 测试发现不同 ICE 路径；一条宽泛 UDP 例外同时承载了必要远程管理和浏览器流量。全局删除会影响管理面，因此在限定浏览器范围内验证非代理 WebRTC UDP 限制，受测 Chrome 未再观察到异常公网 ICE 地址，并分别核对 HTTP 路径。其他浏览器、IPv6 与全部音视频业务未验收，无 ICE 候选也不能证明 UDP 已经转发至预期出口。公开复现将采用隔离网络与合成端点，分别测试 HTTP、ICE、管理连通、音视频及恢复。
 
 **案例二：健康检查通过，不代表已获得设备操作授权。** 一台设备完成限时登记、心跳、受限 Echo 和撤销，旧 Token 随后被拒绝；另外两台虽然 TLS 和健康检查通过，却因任务领取时登记凭据过期而停止，未执行正式登记。另一次跨设备合成挑战经独立回读，任务标识、请求/结果摘要及预期结果一致，只证明该测试能力的往返闭环。一次性票据并发单赢家、撤销 epoch 递增、旧票据拒绝和状态/审计原子更新已有本地合成及运行时测试候选，**未部署、未完成全设备独立验收**。公开复现将覆盖过期、重放、撤销、越权、摘要不一致及回读。
+
+**案例三：网关宿主机装容器，可能静默破坏原有透明代理策略路由。** 在承载局域网透明代理的 Linux 网关上安装容器运行时，可能自动启用 `br_netfilter`（`bridge-nf-call-iptables=1`）或注入默认容器防火墙链，导致网桥流量绕偏、终端策略路由失效，而网关本机自检却仍显示正常。经验：关闭容器防火墙接管、持久化关闭网桥 netfilter、容器服务仅绑定内网或隧道接口（公网零监听），并将重启后自愈与零回退作为独立验收门禁。
+
+**案例四：无硬解网关的原画直出、挂载级防误删与空目录监听失效。** 低功耗网关若无硬件转码设备，应在服务端显式关闭音视频转码，由终端直接硬解原画；对家庭共享目录应在容器挂载层强制 `:ro` 只读，仅对可清理影音目录开放 `:rw`，避免仅靠应用层权限防误删。另外，媒体库首次扫描若遇到空目录，文件监听服务可能跳过挂载 `inotify`，导致后续经网络共享写入的文件不会自动出现；应配合轻量定时增量扫描，并对中文目录及非标准命名做显式验证。
+
+**案例五：多端隧道按链路分治 MTU、客户端 kill-switch 冲突与直连加密核查。** 跨网远程接入中常见三类隐蔽坑：① 全端一刀切 MTU 在蜂窝链路下会出现“小包延迟极低、大包静默黑洞”，需按移动蜂窝与宽带链路分别设定 MTU 并用禁止分片（DF）探测验证；② 桌面端开启全隧道 kill-switch 时若本机残留分流代理或旧路由，会出现“海外通、本地直连全被拦”，先查网关流量日志即可一秒定界是否为客户端侧拦截；③ 评估开源远控工具时不能默认“直连 IP 模式与中继模式同等加密”，须核查源码或外层套用已鉴权加密隧道。
 
 以上是历史实机经验及明确标注的候选测试，不是 NatuStack 当前版本的实机测试结果；公开可执行复现尚待交付。
 

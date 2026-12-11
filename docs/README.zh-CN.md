@@ -23,7 +23,17 @@ python3 -m examples.run_framework
 python3 -m unittest discover -s tests -v
 ```
 
-v0.2 已包含本地最小 Core、模块契约及 SDK、两类参考模块与独立开发者示例；默认合成数据，真实 Linux 粗粒度状态需要显式启用。验证显式注册、授权、能力发现、输入输出校验、回执、禁用移除和恢复。另含[可选本地 MCP stdio 接入](mcp-stdio.md)，复用官方 SDK，不改变 Core 的无第三方依赖属性；不提供远程 MCP、第三方代码沙箱或生产平台。完成可选依赖安装后，可执行一条命令演示实际 MCP 工具发现、授权调用和越权拒绝，详见[本地 MCP 快速开始](mcp-stdio.md)。参阅[模块开发指南](module-authoring.md)、[设计草案](v0.2-modular-framework.md)、[能力契约](../contracts/README.md)、[验收边界](v0.2-acceptance.md)。历史 [v0.1.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) 不变。
+典型运行输出节选（单次运行的 `request_id` 会动态变化）：
+
+```json
+{"data": {"status": "healthy"}, "receipt": {"capability_id": "service.health.read", "contract_version": "1", "elapsed_ms": 4, "module_id": "reference.service_health", "outcome": "success", "request_id": "<hex>"}}
+{"data": {"cpu_band": "5-16", "source": "fixture"}, "receipt": {"capability_id": "system.status.read", "contract_version": "1", "elapsed_ms": 0, "module_id": "reference.system_status", "outcome": "success", "request_id": "<hex>"}}
+{"data": null, "receipt": {"capability_id": null, "contract_version": "1", "elapsed_ms": 0, "module_id": null, "outcome": "denied", "request_id": "<hex>"}}
+{"data": null, "receipt": {"capability_id": "service.health.read", "contract_version": "1", "elapsed_ms": 1, "module_id": "reference.service_health", "outcome": "unavailable", "request_id": "<hex>"}}
+FRAMEWORK PASS
+```
+
+已正式发布 [v0.2.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.2.0)（锚定审查提交 `0a87b9b`），包含本地最小 Core、模块契约及 SDK、两类参考模块与独立开发者示例；默认合成数据，真实 Linux 粗粒度状态需要显式启用。验证显式注册、授权、能力发现、输入输出校验、回执、禁用移除和恢复。另含[可选本地 MCP stdio 接入](mcp-stdio.md)，复用官方 SDK，不改变 Core 的无第三方依赖属性；不提供远程 MCP、第三方代码沙箱或生产平台。完成可选依赖安装后，可执行一条命令演示实际 MCP 工具发现、授权调用和越权拒绝，详见[本地 MCP 快速开始](mcp-stdio.md)。参阅[模块开发指南](module-authoring.md)、[设计草案](v0.2-modular-framework.md)、[能力契约](../contracts/README.md)、[验收边界](v0.2-acceptance.md)。历史 [v0.1.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0) 保持不变。
 
 ## 为什么需要它？
 
@@ -57,9 +67,9 @@ flowchart TD
 
 架构规范、设备能力描述、适配器、部署实践、故障案例和可验证的演示环境；按实际成果逐步加入，不提前承诺完整平台。
 
-历史 **v0.1 最小可复现参考版本**，合成环境 Demo 已通过本地及全新 GitHub 托管运行器验收，并完成限定范围的脱敏与许可审查。欢迎社区独立复现。详见[测试证据](../demo/TEST-RESULTS.md)及[发布审查](../demo/RELEASE-REVIEW.md)。该历史版本不是生产级设备管理平台或 MCP 集成；v0.2 的本地 MCP 验收和边界见[专项说明](mcp-stdio.md)与[发布审查](v0.2-release-review.md)。
+当前公开发布版本为 **[v0.2.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.2.0)**（模块化参考框架与可选本地 MCP stdio 桥接），已通过全新 GitHub 托管运行器的核心（23 项）、MCP（7 项）及历史回归验收，详见[验收边界](v0.2-acceptance.md)、[本地 MCP 说明](mcp-stdio.md)与[发布审查](v0.2-release-review.md)。历史 **[v0.1.0](https://github.com/Natume-party/NatuStack/releases/tag/v0.1.0)** 最小可复现参考版本（[测试证据](../demo/TEST-RESULTS.md)、[发布审查](../demo/RELEASE-REVIEW.md)）保持原样归档。欢迎社区独立复现，并参与下一阶段 [v0.3 路线图](roadmap.md) 讨论。
 
-详见[架构](architecture.md)、[路线图](roadmap.md)、[生态参考](references.md)、[九类脱敏实践经验与真实案例](practice-notes.md)、[贡献规范](../CONTRIBUTING.md)及[安全报告规范](../SECURITY.md)。
+详见[架构](architecture.md)、[路线图](roadmap.md)、[生态参考](references.md)、[九类脱敏实践经验与五个真实案例](practice-notes.md)、[贡献规范](../CONTRIBUTING.md)及[安全报告规范](../SECURITY.md)。
 
 NatuStack 承诺保持完整开源：项目规范、参考实现、适配器、实践模板与文档均公开。私有部署数据及凭据不属于开源项目。独立的硬件、集成和支持服务不得破坏这一承诺。项目采用 [Apache-2.0](../LICENSE) 许可证，第三方组件仍遵循各自许可，当前不发布商业产品。
 
